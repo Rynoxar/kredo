@@ -2,33 +2,25 @@
 
 <img src="logo.png" width="160" alt="Kredo logo">
 
-Roz ka asli kaam, ek trusted link mein. Resume nahi, proof.
+Your real work, one trusted link. Not a resume. Proof.
 
 ## Features (prototype)
-- **Daily Proof Grid + Streak**: roz ek snapshot post karo, 60-din ka green heatmap aur Work Streak.
-- **Peer Vouching**: har proof ke liye vouch link; dost/client 1 click mein verify karta hai, Verified badge lagta hai.
-- **Skill Barter**: kaam ke badle kaam; complete hone par Completed Collab profile pe judta hai.
-- **Bio-Link Identity**: `kredo.app/username` dark-mode public profile.
+- **Daily Proof Grid + Streak**: post a quick snapshot of your work every day and build a 60-day green heatmap and Work Streak.
+- **Peer Vouching**: every proof gets a vouch link. A teammate or client verifies it in one click and your proof earns a Verified badge.
+- **Skill Barter**: trade work for work. Completed swaps appear on your profile as Completed Collabs.
+- **Bio-Link Identity**: a dark-mode public profile (`kredo.app/username`) for your Instagram bio, resume and WhatsApp status.
 
 ## Run
-Koi build step nahi. `index.html` browser mein kholo, ya GitHub Pages pe deploy karo
-(Settings -> Pages -> Deploy from branch -> `main` / root).
+No build step. Open `index.html` in a browser, or deploy with GitHub Pages
+(Settings -> Pages -> Deploy from a branch -> `main` / root).
 
-## Abhi kya fake hai
-Data `localStorage` mein hai, yaani sirf ek device pe. Vouch flow sirf usi browser mein poora chalta hai.
+## What is fake right now
+Data lives in `localStorage`, so it only exists on one device. The vouch flow only works end to end inside the same browser.
 
-## Production roadmap
-1. Backend: Supabase (Postgres + Auth + Storage) ya Firebase.
-2. Public profile route `/username` (Next.js ya server-side render, taaki link preview aur SEO chale).
-3. Vouch link ka server-side token, 1 vouch per account, spam/self-vouch rokna.
-4. Phone/Google login, proof ke liye image/file upload.
-5. Vouch trust score: vouch dene wale ki khud ki profile ka weight.
-6. Push reminder: "Aaj ka proof baaki hai, streak 12 din ki hai".
-
-## Push to GitHub
-```
-git init && git add . && git commit -m "Kredo prototype"
-git branch -M main
-git remote add origin https://github.com/<you>/kredo.git
-git push -u origin main
-```
+## Roadmap
+1. Backend: Supabase (Postgres + Auth), text-only proofs with external links.
+2. Public profile route `/username` that works on any device, with link previews.
+3. Server-side vouch tokens: one vouch per account, block self-vouching and spam.
+4. Google / email login.
+5. Vouch trust score, weighted by the voucher's own profile.
+6. Streak reminders.

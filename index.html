@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Kredo — Proof of Work</title>
@@ -53,7 +53,7 @@ const seedBarter=()=>[
  {id:uid(),by:'Sana (developer)',have:'React landing page',want:'Poster / social creatives',open:true}];
 function streak(){const ds=new Set(S.posts.map(p=>p.date));let n=0,i=ds.has(today())?0:1;while(ds.has(dAgo(i))){n++;i++}return n}
 function heat(){const c={};S.posts.forEach(p=>c[p.date]=(c[p.date]||0)+1);
- let h='<div class="grid" role="img" aria-label="Pichle 60 din ka kaam">';
+ let h='<div class="grid" role="img" aria-label="Work in the last 60 days">';
  for(let i=59;i>=0;i--){const n=c[dAgo(i)]||0;h+=`<i class="${n?'a'+Math.min(n,3):''}" title="${dAgo(i)}: ${n} proof"></i>`}
  return h+'</div>'}
 const verified=()=>S.posts.filter(p=>p.vouches.length).length;
@@ -65,70 +65,70 @@ function render(){
  const a=document.getElementById('app');
  const hv=location.hash.match(/vouch=([^&]+)&by=(.+)/);
  if(hv&&!window._vd){return a.innerHTML=vouchView(hv[1],decodeURIComponent(hv[2]))}
- if(!S){return a.innerHTML=`<div class="wrap"><img src="logo.png" alt="Kredo — Proof of Work" style="width:200px;display:block;margin:0 auto 8px;border-radius:16px"><p class="mu" style="margin:0 0 20px;text-align:center">Resume nahi, roz ka asli kaam. Apna proof ek link mein.</p>
- <input id="nm" placeholder="Aapka naam" autocomplete="name"><input id="un" placeholder="username (jaise: aman.codes)" autocapitalize="none">
- <button onclick="start()">Profile banao</button></div>`}
+ if(!S){return a.innerHTML=`<div class="wrap"><img src="logo.png" alt="Kredo — Proof of Work" style="width:200px;display:block;margin:0 auto 8px;border-radius:16px"><p class="mu" style="margin:0 0 20px;text-align:center">No resume. Just your real work, every day. One link to prove it.</p>
+ <input id="nm" placeholder="Your name" autocomplete="name"><input id="un" placeholder="username (e.g. aman.codes)" autocapitalize="none">
+ <button onclick="start()">Create profile</button></div>`}
  const v={today:todayV,vouch:vouchTab,barter:barterV,me:meV}[tab]();
- a.innerHTML=`<main>${v}</main><nav><div>${[['today','Aaj'],['vouch','Vouch'],['barter','Barter'],['me','Profile']].map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';render()">${l}</button>`).join('')}</div></nav>${toast?`<div class="toast" role="status">${esc(toast)}</div>`:''}`}
+ a.innerHTML=`<main>${v}</main><nav><div>${[['today','Today'],['vouch','Vouch'],['barter','Barter'],['me','Profile']].map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';render()">${l}</button>`).join('')}</div></nav>${toast?`<div class="toast" role="status">${esc(toast)}</div>`:''}`}
 
 function start(){const n=nm.value.trim(),u=un.value.trim().toLowerCase().replace(/[^a-z0-9._-]/g,'');
- if(!n||!u)return say('Naam aur username dono bharo');
+ if(!n||!u)return say('Enter both name and username');
  S={user:{name:n,username:u},posts:[],collabs:[],barter:seedBarter()};
  // demo history so the heatmap isn't empty
- [1,2,3,5,6,9,10,11,14].forEach(d=>S.posts.push({id:uid(),date:dAgo(d),cat:'Code',text:'Demo: roz ka chhota kaam',link:'',vouches:[]}));
+ [1,2,3,5,6,9,10,11,14].forEach(d=>S.posts.push({id:uid(),date:dAgo(d),cat:'Code',text:'Demo: a small daily win',link:'',vouches:[]}));
  save();render()}
 
 function todayV(){const s=streak(),did=S.posts.some(p=>p.date===today());
  const recent=[...S.posts].reverse().slice(0,8);
- return `<div class="row"><h1>Namaste, ${esc(S.user.name.split(' ')[0])}</h1><img src="icon.png" alt="Kredo" width="40" height="40" style="border-radius:10px"></div>
- <div class="card"><div class="mu">Work Streak</div><div class="streak">${s} din</div>
- <div class="mu">${did?'Aaj ka proof ho gaya':'Aaj ka proof abhi baaki hai — streak mat todo'}</div>${heat()}</div>
- <div class="card"><h2>Aaj kya banaya?</h2>
- <select id="cat"><option>Code</option><option>Design</option><option>Video</option><option>Writing</option><option>Seekha</option></select>
- <textarea id="tx" placeholder="Chhota snapshot: kya code likha, kaunsa poster banaya, kya naya seekha..."></textarea>
- <input id="lk" placeholder="Proof link (GitHub, Figma, Drive) — optional" inputmode="url">
- <button onclick="post()">Proof post karo</button></div>
- <h2>Recent</h2><div class="card">${recent.map(postRow).join('')||'<p class="mu">Pehla proof post karo.</p>'}</div>`}
+ return `<div class="row"><h1>Hey, ${esc(S.user.name.split(' ')[0])}</h1><img src="icon.png" alt="Kredo" width="40" height="40" style="border-radius:10px"></div>
+ <div class="card"><div class="mu">Work Streak</div><div class="streak">${s} day${s==1?'':'s'}</div>
+ <div class="mu">${did?'Today’s proof is posted':'Today’s proof is still pending. Keep your streak alive.'}</div>${heat()}</div>
+ <div class="card"><h2>What did you make today?</h2>
+ <select id="cat"><option>Code</option><option>Design</option><option>Video</option><option>Writing</option><option>Learning</option></select>
+ <textarea id="tx" placeholder="A quick snapshot: code you wrote, a poster you designed, something you learned..."></textarea>
+ <input id="lk" placeholder="Proof link (GitHub, Figma, Drive), optional" inputmode="url">
+ <button onclick="post()">Post proof</button></div>
+ <h2>Recent</h2><div class="card">${recent.map(postRow).join('')||'<p class="mu">Post your first proof.</p>'}</div>`}
 function postRow(p){return `<div class="post"><span class="tag">${esc(p.cat)}</span><span class="mu">${p.date}</span>
  ${p.vouches.length?`<span class="tag ver">Verified x${p.vouches.length}</span>`:''}<p style="margin-top:6px">${esc(p.text)}</p>
- ${p.link?`<a class="mu" href="${esc(p.link)}" rel="noopener" target="_blank">proof dekho</a>`:''}</div>`}
-function post(){const t=tx.value.trim();if(!t)return say('Kuch likho pehle');
+ ${p.link?`<a class="mu" href="${esc(p.link)}" rel="noopener" target="_blank">view proof</a>`:''}</div>`}
+function post(){const t=tx.value.trim();if(!t)return say('Write something first');
  let l=lk.value.trim();if(l&&!/^https?:\/\//.test(l))l='https://'+l;
- S.posts.push({id:uid(),date:today(),cat:cat.value,text:t,link:l,vouches:[]});save();say('Proof post ho gaya')}
+ S.posts.push({id:uid(),date:today(),cat:cat.value,text:t,link:l,vouches:[]});save();say('Proof posted')}
 
-function vouchTab(){return `<h1>Peer Vouching</h1><p class="mu" style="margin:4px 0 14px">Link bhejo, dost/client 1 click mein verify karega, aur aapke proof pe Verified badge lagega.</p>
+function vouchTab(){return `<h1>Peer Vouching</h1><p class="mu" style="margin:4px 0 14px">Send the link. A teammate or client verifies in one click and your proof gets a Verified badge.</p>
  ${[...S.posts].reverse().filter(p=>p.text&&!p.text.startsWith('Demo:')).slice(0,10).map(p=>`<div class="card">${postRow(p)}
- <div class="row" style="margin-top:8px"><button class="sm" onclick="copyV('${p.id}')">Vouch link copy karo</button>
- <button class="sm g" onclick="demoV('${p.id}')">Demo: dost ne vouch kiya</button></div></div>`).join('')||'<div class="card mu">Pehle Aaj tab se ek proof post karo.</div>'}`}
+ <div class="row" style="margin-top:8px"><button class="sm" onclick="copyV('${p.id}')">Copy vouch link</button>
+ <button class="sm g" onclick="demoV('${p.id}')">Demo: simulate a vouch</button></div></div>`).join('')||'<div class="card mu">Post a proof from the Today tab first.</div>'}`}
 function vlink(id){return location.href.split('#')[0]+'#vouch='+id+'&by='+encodeURIComponent(S.user.username)}
-function copyV(id){const l=vlink(id);(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>say('Link copy ho gaya'),()=>prompt('Link copy karo:',l))}
-function demoV(id){const p=S.posts.find(x=>x.id===id);p.vouches.push({name:['Rohan','Neha','Client A'][p.vouches.length%3],at:today()});save();say('Verified badge mil gaya')}
+function copyV(id){const l=vlink(id);(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>say('Link copied'),()=>prompt('Copy this link:',l))}
+function demoV(id){const p=S.posts.find(x=>x.id===id);p.vouches.push({name:['Rohan','Neha','Client A'][p.vouches.length%3],at:today()});save();say('Verified badge added')}
 function vouchView(id,by){let P;try{const s=JSON.parse(localStorage.getItem(K));P=s&&s.posts.find(p=>p.id===id)}catch(e){}
- return `<div class="wrap"><h1>${esc(by)} ne aapse verify karne ko kaha</h1>
- ${P?`<div class="card" style="margin-top:14px">${postRow(P)}</div>`:'<div class="card mu" style="margin-top:14px">Preview sirf usi device pe dikhta hai (prototype). Real version mein backend se aayega.</div>'}
- <input id="vn" placeholder="Aapka naam"><button onclick="doVouch('${id}')">Haan, maine ye kaam dekha hai — Vouch</button></div>`}
+ return `<div class="wrap"><h1>${esc(by)} asked you to verify their work</h1>
+ ${P?`<div class="card" style="margin-top:14px">${postRow(P)}</div>`:'<div class="card mu" style="margin-top:14px">Preview only works on the same device (prototype). The real version loads it from the server.</div>'}
+ <input id="vn" placeholder="Your name"><button onclick="doVouch('${id}')">Yes, I saw this work. Vouch</button></div>`}
 function doVouch(id){const n=vn.value.trim();if(!n)return;try{const s=JSON.parse(localStorage.getItem(K));const p=s.posts.find(x=>x.id===id);if(p){p.vouches.push({name:n,at:today()});localStorage.setItem(K,JSON.stringify(s))}}catch(e){}
- document.getElementById('app').innerHTML='<div class="wrap"><h1>Vouch ho gaya, shukriya!</h1><p class="mu" style="margin:8px 0 16px">Ab apna Kredo profile bhi banao, apne kaam ka proof ek link mein.</p><button onclick="location.hash=\'\';location.reload()">Apna profile banao</button></div>'}
+ document.getElementById('app').innerHTML='<div class="wrap"><h1>Vouched. Thank you!</h1><p class="mu" style="margin:8px 0 16px">Now build your own Kredo profile: proof of your work in one link.</p><button onclick="location.hash=\'\';location.reload()">Create your profile</button></div>'}
 
 function barterV(){const mine=S.collabs;
- return `<h1>Skill Barter</h1><p class="mu" style="margin:4px 0 14px">Paise nahi hain? Kaam ke badle kaam. Complete hone par profile pe Collab judta hai.</p>
- <div class="card"><h2>Apna offer daalo</h2><input id="bh" placeholder="Main de sakta hoon (jaise: logo design)"><input id="bw" placeholder="Mujhe chahiye (jaise: simple website)">
- <button onclick="addB()">Offer post karo</button></div>
- ${S.barter.filter(b=>b.open).map(b=>`<div class="card"><div class="mu">${esc(b.by)}</div><p><b>Deta hai:</b> ${esc(b.have)}</p><p><b>Chahiye:</b> ${esc(b.want)}</p>
- ${b.mine?'<span class="tag">Aapka offer</span>':`<button class="sm" style="margin-top:8px" onclick="swap('${b.id}')">Swap karo</button>`}</div>`).join('')}
- ${mine.length?'<h2>Aapke collabs</h2>':''}${mine.map(c=>`<div class="card row"><div><b>${esc(c.with)}</b><div class="mu">${esc(c.gave)} ↔ ${esc(c.got)}</div></div>
- ${c.done?'<span class="tag ver">Completed</span>':`<button class="sm" onclick="fin('${c.id}')">Complete mark karo</button>`}</div>`).join('')}`}
-function addB(){const h=bh.value.trim(),w=bw.value.trim();if(!h||!w)return say('Dono bharo');S.barter.unshift({id:uid(),by:S.user.name,have:h,want:w,open:true,mine:true});save();say('Offer live hai')}
-function swap(id){const b=S.barter.find(x=>x.id===id);b.open=false;S.collabs.push({id:uid(),with:b.by,gave:b.want,got:b.have,done:false});save();say('Collab shuru ho gaya')}
-function fin(id){S.collabs.find(c=>c.id===id).done=true;save();say('Completed Collab judd gaya')}
+ return `<h1>Skill Barter</h1><p class="mu" style="margin:4px 0 14px">No budget? Trade work for work. Completed swaps are added to your profile.</p>
+ <div class="card"><h2>Post your offer</h2><input id="bh" placeholder="I can offer (e.g. logo design)"><input id="bw" placeholder="I need (e.g. a simple website)">
+ <button onclick="addB()">Post offer</button></div>
+ ${S.barter.filter(b=>b.open).map(b=>`<div class="card"><div class="mu">${esc(b.by)}</div><p><b>Offers:</b> ${esc(b.have)}</p><p><b>Needs:</b> ${esc(b.want)}</p>
+ ${b.mine?'<span class="tag">Your offer</span>':`<button class="sm" style="margin-top:8px" onclick="swap('${b.id}')">Swap</button>`}</div>`).join('')}
+ ${mine.length?'<h2>Your collabs</h2>':''}${mine.map(c=>`<div class="card row"><div><b>${esc(c.with)}</b><div class="mu">${esc(c.gave)} ↔ ${esc(c.got)}</div></div>
+ ${c.done?'<span class="tag ver">Completed</span>':`<button class="sm" onclick="fin('${c.id}')">Mark complete</button>`}</div>`).join('')}`}
+function addB(){const h=bh.value.trim(),w=bw.value.trim();if(!h||!w)return say('Fill in both');S.barter.unshift({id:uid(),by:S.user.name,have:h,want:w,open:true,mine:true});save();say('Offer is live')}
+function swap(id){const b=S.barter.find(x=>x.id===id);b.open=false;S.collabs.push({id:uid(),with:b.by,gave:b.want,got:b.have,done:false});save();say('Collab started')}
+function fin(id){S.collabs.find(c=>c.id===id).done=true;save();say('Completed collab added')}
 
 function meV(){const u=S.user.username;
- return `<div class="card"><div class="mu">Aapka bio-link</div><div class="url" style="margin:6px 0 10px">kredo.app/${esc(u)}</div>
- <button class="sm" onclick="navigator.clipboard&&navigator.clipboard.writeText(link('${esc(u)}'));say('Copy ho gaya')">Link copy karo</button></div>
- <div class="card"><h1>${esc(S.user.name)}</h1><div class="mu">@${esc(u)} · pichle 60 din</div>
+ return `<div class="card"><div class="mu">Your bio link</div><div class="url" style="margin:6px 0 10px">kredo.app/${esc(u)}</div>
+ <button class="sm" onclick="navigator.clipboard&&navigator.clipboard.writeText(link('${esc(u)}'));say('Copied')">Copy link</button></div>
+ <div class="card"><h1>${esc(S.user.name)}</h1><div class="mu">@${esc(u)} · last 60 days</div>
  <div class="stat"><div><b>${streak()}</b><span class="mu">streak</span></div><div><b>${S.posts.length}</b><span class="mu">proofs</span></div><div><b>${verified()}</b><span class="mu">verified</span></div><div><b>${done()}</b><span class="mu">collabs</span></div></div>${heat()}</div>
  <div class="card"><h2>Public timeline</h2>${[...S.posts].reverse().slice(0,10).map(postRow).join('')}</div>
- <button class="g sm" onclick="if(confirm('Saara data delete karein?')){localStorage.removeItem(K);location.reload()}">Data reset karo</button>`}
+ <button class="g sm" onclick="if(confirm('Delete all data?')){localStorage.removeItem(K);location.reload()}">Reset data</button>`}
 render();
 </script>
 </body>
